@@ -9,7 +9,16 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "espresso.example",
+      "associatedDomains": [
+        "applinks:espresso.example"
+      ],
+      "entitlements": {
+        "com.apple.developer.associated-domains": [
+          "applinks:espresso.example"
+        ]
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +28,27 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "espresso.example",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "espresso.example"
+            },
+            {
+              "scheme": "espresso"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
     },
     "web": {
       "output": "static",
